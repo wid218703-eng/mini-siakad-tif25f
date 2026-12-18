@@ -1,4 +1,4 @@
-from config.database import init_db, get_connection
+from config.database import get_connection, init_db
 
 
 def login():
@@ -7,10 +7,12 @@ def login():
     password = input("Password: ").strip()
 
     conn = get_connection()
-    user = conn.execute(
-        "SELECT * FROM users WHERE username = ? AND password = ?",
-        (username, password)
-    ).fetchone()
+    with conn.cursor() as cursor:
+        cursor.execute(
+            "SELECT * FROM users WHERE username = %s AND password = %s",
+            (username, password)
+        )
+        user = cursor.fetchone()
     conn.close()
 
     if user:
@@ -32,7 +34,7 @@ def main():
         if pilihan == "1":
             user = login()
             if user:
-                # Menu sesuai role akan ditambahkan oleh masing-masing anggota tim
+                # Nanti di sini diarahkan ke menu sesuai role (admin/dosen/mahasiswa)
                 pass
         elif pilihan == "0":
             print("Terima kasih telah menggunakan Mini SIAKAD.")
