@@ -1,0 +1,45 @@
+from config.database import init_db, get_connection
+
+
+def login():
+    print("\n=== LOGIN MINI SIAKAD ===")
+    username = input("Username: ").strip()
+    password = input("Password: ").strip()
+
+    conn = get_connection()
+    user = conn.execute(
+        "SELECT * FROM users WHERE username = ? AND password = ?",
+        (username, password)
+    ).fetchone()
+    conn.close()
+
+    if user:
+        print(f"\nLogin berhasil! Selamat datang, {user['nama']} ({user['role']}).")
+        return user
+    else:
+        print("\nUsername atau password salah.")
+        return None
+
+
+def main():
+    init_db()
+    while True:
+        print("\n=== MINI SIAKAD TIF25F ===")
+        print("1. Login")
+        print("0. Keluar")
+        pilihan = input("Pilih menu: ").strip()
+
+        if pilihan == "1":
+            user = login()
+            if user:
+                # Menu sesuai role akan ditambahkan oleh masing-masing anggota tim
+                pass
+        elif pilihan == "0":
+            print("Terima kasih telah menggunakan Mini SIAKAD.")
+            break
+        else:
+            print("Pilihan tidak valid.")
+
+
+if __name__ == "__main__":
+    main()
