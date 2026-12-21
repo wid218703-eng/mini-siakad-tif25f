@@ -1,5 +1,6 @@
 from config.database import get_connection, init_db
 from mahasiswa import menu_mahasiswa
+from admin import menu_admin
 
 
 def login():
@@ -35,7 +36,9 @@ def main():
         if pilihan == "1":
             user = login()
             if user:
-                if user["role"] == "mahasiswa":
+                if user["role"] == "admin":
+                    menu_admin(user)
+                elif user["role"] == "mahasiswa":
                     menu_mahasiswa(user)
                 else:
                     print(f"Menu untuk role '{user['role']}' belum tersedia.")
