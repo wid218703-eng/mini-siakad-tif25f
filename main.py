@@ -1,4 +1,5 @@
 from config.database import get_connection, init_db
+from mahasiswa import menu_mahasiswa
 
 
 def login():
@@ -34,8 +35,10 @@ def main():
         if pilihan == "1":
             user = login()
             if user:
-                # Nanti di sini diarahkan ke menu sesuai role (admin/dosen/mahasiswa)
-                pass
+                if user["role"] == "mahasiswa":
+                    menu_mahasiswa(user)
+                else:
+                    print(f"Menu untuk role '{user['role']}' belum tersedia.")
         elif pilihan == "0":
             print("Terima kasih telah menggunakan Mini SIAKAD.")
             break
