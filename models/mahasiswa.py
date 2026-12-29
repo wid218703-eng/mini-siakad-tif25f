@@ -6,7 +6,7 @@ from typing import Any, Optional
 import pymysql
 
 from config.database import get_connection
-from pengguna import Pengguna
+from models.pengguna import Pengguna
 
 
 BOBOT_NILAI = {

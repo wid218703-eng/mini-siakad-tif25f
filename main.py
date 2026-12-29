@@ -1,9 +1,9 @@
 import math
 import time
 
-from admin import menu_admin
 from config.database import get_connection, init_db
-from mahasiswa import menu_mahasiswa
+from models.admin import menu_admin
+from models.mahasiswa import menu_mahasiswa
 
 MAX_ATTEMPTS = 3
 BASE_LOCK_SECONDS = 30

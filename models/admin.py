@@ -6,13 +6,8 @@ from typing import Any, Mapping, Optional
 
 import pymysql
 
-from pengguna import Pengguna
-
-# Mendukung posisi database.py baik di root maupun di dalam folder config/
-try:
-    from config.database import get_connection
-except ImportError:
-    from database import get_connection
+from config.database import get_connection
+from models.pengguna import Pengguna
 
 
 HARI_VALID = (
