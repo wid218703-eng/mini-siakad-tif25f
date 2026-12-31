@@ -1,0 +1,233 @@
+-- MySQL dump 10.13  Distrib 8.4.3, for Win64 (x86_64)
+--
+-- Host: localhost    Database: siakad
+-- ------------------------------------------------------
+-- Server version	8.4.3
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `dosen`
+--
+
+DROP TABLE IF EXISTS `dosen`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `dosen` (
+  `nidn` varchar(20) NOT NULL,
+  `user_id` int DEFAULT NULL,
+  `prodi` varchar(100) NOT NULL,
+  PRIMARY KEY (`nidn`),
+  UNIQUE KEY `user_id` (`user_id`),
+  CONSTRAINT `dosen_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `dosen`
+--
+
+LOCK TABLES `dosen` WRITE;
+/*!40000 ALTER TABLE `dosen` DISABLE KEYS */;
+INSERT INTO `dosen` VALUES ('0412345601',2,'Teknik Informatika'),('04123456012',6,'teknik Inforatika'),('0412345602',40,'Sistem Informasi'),('0412345603',41,'Teknik Industri'),('0412345604',42,'Desain Komunikasi Visual'),('0412345605',43,'Manajemen Bisnis'),('0412345606',44,'Akuntansi'),('0412345607',45,'Teknik Elektro'),('0412345608',46,'Teknik Mesin'),('0412345609',47,'Teknik Sipil'),('0412345610',48,'Ilmu Komunikasi'),('0412345611',49,'Psikologi'),('0412345613',50,'Hukum'),('0412345614',51,'Sastra Inggris'),('0412345615',52,'Arsitektur'),('0412345616',53,'Teknik Komputer'),('0412345617',54,'Bisnis Digital'),('0412345618',55,'Sains Data'),('0412345619',56,'Keamanan Siber'),('0412345620',57,'Teknik Lingkungan'),('0412345621',58,'Administrasi Bisnis'),('0412345622',59,'Pendidikan Teknologi Informasi');
+/*!40000 ALTER TABLE `dosen` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `kelas`
+--
+
+DROP TABLE IF EXISTS `kelas`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `kelas` (
+  `id_kelas` int NOT NULL AUTO_INCREMENT,
+  `kode_mk` varchar(20) NOT NULL,
+  `nidn_dosen` varchar(20) NOT NULL,
+  `kapasitas` int NOT NULL,
+  `hari` varchar(20) NOT NULL,
+  `jam` varchar(20) NOT NULL,
+  `ruangan` varchar(50) NOT NULL,
+  PRIMARY KEY (`id_kelas`),
+  KEY `kode_mk` (`kode_mk`),
+  KEY `nidn_dosen` (`nidn_dosen`),
+  CONSTRAINT `kelas_ibfk_1` FOREIGN KEY (`kode_mk`) REFERENCES `mata_kuliah` (`kode_mk`) ON DELETE CASCADE,
+  CONSTRAINT `kelas_ibfk_2` FOREIGN KEY (`nidn_dosen`) REFERENCES `dosen` (`nidn`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `kelas`
+--
+
+LOCK TABLES `kelas` WRITE;
+/*!40000 ALTER TABLE `kelas` DISABLE KEYS */;
+INSERT INTO `kelas` VALUES (1,'IF101','0412345601',40,'Senin','08:00-10:30','R.201'),(2,'IF102','0412345601',40,'Selasa','10:30-13:00','R.202'),(3,'IF101','0412345601',40,'Rabu','08:00-10:30','R.203'),(4,'IF102','0412345601',40,'Kamis','08:00-10:30','R.204'),(5,'IF101','0412345601',40,'Jumat','08:00-10:30','R.205'),(6,'IF102','0412345601',40,'Jumat','13:00-15:30','R.206'),(7,'IF101','0412345601',40,'Sabtu','09:00-11:30','R.207');
+/*!40000 ALTER TABLE `kelas` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `krs`
+--
+
+DROP TABLE IF EXISTS `krs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `krs` (
+  `id_krs` int NOT NULL AUTO_INCREMENT,
+  `nim` varchar(20) NOT NULL,
+  `id_kelas` int NOT NULL,
+  PRIMARY KEY (`id_krs`),
+  UNIQUE KEY `nim` (`nim`,`id_kelas`),
+  KEY `id_kelas` (`id_kelas`),
+  CONSTRAINT `krs_ibfk_1` FOREIGN KEY (`nim`) REFERENCES `mahasiswa` (`nim`) ON DELETE CASCADE,
+  CONSTRAINT `krs_ibfk_2` FOREIGN KEY (`id_kelas`) REFERENCES `kelas` (`id_kelas`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=56 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `krs`
+--
+
+LOCK TABLES `krs` WRITE;
+/*!40000 ALTER TABLE `krs` DISABLE KEYS */;
+INSERT INTO `krs` VALUES (36,'25110001',1),(38,'25110003',1),(39,'25110004',1),(40,'25110005',1),(41,'25110006',2),(42,'25110007',2),(43,'25110008',2),(44,'25110009',2),(45,'25110010',2),(46,'25110011',3),(47,'25110012',3),(48,'25110013',3),(49,'25110014',3),(50,'25110015',3),(51,'25110016',4),(52,'25110017',4),(53,'25110018',4),(54,'25110019',4),(55,'25110020',4),(37,'25552011095',1);
+/*!40000 ALTER TABLE `krs` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `mahasiswa`
+--
+
+DROP TABLE IF EXISTS `mahasiswa`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `mahasiswa` (
+  `nim` varchar(20) NOT NULL,
+  `user_id` int DEFAULT NULL,
+  `prodi` varchar(100) NOT NULL,
+  `angkatan` int NOT NULL,
+  PRIMARY KEY (`nim`),
+  UNIQUE KEY `user_id` (`user_id`),
+  CONSTRAINT `mahasiswa_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `mahasiswa`
+--
+
+LOCK TABLES `mahasiswa` WRITE;
+/*!40000 ALTER TABLE `mahasiswa` DISABLE KEYS */;
+INSERT INTO `mahasiswa` VALUES ('25110001',3,'Teknik Informatika',2025),('25110003',60,'Teknik Informatika',2025),('25110004',61,'Sistem Informasi',2025),('25110005',62,'Desain Komunikasi Visual',2025),('25110006',63,'Teknik Industri',2025),('25110007',64,'Manajemen Bisnis',2025),('25110008',65,'Akuntansi',2025),('25110009',66,'Teknik Elektro',2025),('25110010',67,'Teknik Mesin',2025),('25110011',68,'Teknik Sipil',2025),('25110012',69,'Ilmu Komunikasi',2025),('25110013',70,'Psikologi',2025),('25110014',71,'Hukum',2025),('25110015',72,'Sastra Inggris',2025),('25110016',73,'Arsitektur',2025),('25110017',74,'Teknik Komputer',2025),('25110018',75,'Bisnis Digital',2025),('25110019',76,'Sains Data',2025),('25110020',77,'Keamanan Siber',2025),('25110021',78,'Teknik Lingkungan',2025),('25110022',79,'Administrasi Bisnis',2025),('25552011095',4,'Teknik industri',2026);
+/*!40000 ALTER TABLE `mahasiswa` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `mata_kuliah`
+--
+
+DROP TABLE IF EXISTS `mata_kuliah`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `mata_kuliah` (
+  `kode_mk` varchar(20) NOT NULL,
+  `nama_mk` varchar(100) NOT NULL,
+  `sks` int NOT NULL,
+  PRIMARY KEY (`kode_mk`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `mata_kuliah`
+--
+
+LOCK TABLES `mata_kuliah` WRITE;
+/*!40000 ALTER TABLE `mata_kuliah` DISABLE KEYS */;
+INSERT INTO `mata_kuliah` VALUES ('IF101','Pemrograman Berorientasi Objek 1',3),('IF102','Basis Data',3),('MK101','Algoritma dan Pemrograman',3),('MK102','Struktur Data',3),('MK103','Basis Data',3),('MK104','Jaringan Komputer',3),('MK105','Pemrograman Berorientasi Objek',3),('MK106','Rekayasa Perangkat Lunak',3),('MK107','Interaksi Manusia dan Komputer',2),('MK108','Kompleksitas Algoritma',2),('MK109','Sistem Operasi',3),('MK110','Analisis dan Perancangan Sistem',3),('MK111','Statistika dan Probabilitas',3),('MK112','Matematika Diskrit',3),('MK113','Kecerdasan Buatan',3),('MK114','Pembelajaran Mesin',3),('MK115','Keamanan Informasi',3),('MK116','Pengembangan Aplikasi Web',3),('MK117','Manajemen Proyek TI',2),('MK118','Etika Profesi dan Hukum Siber',2),('MK119','Metodologi Penelitian',2),('MK120','Komputasi Awan',3);
+/*!40000 ALTER TABLE `mata_kuliah` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `nilai`
+--
+
+DROP TABLE IF EXISTS `nilai`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `nilai` (
+  `id_nilai` int NOT NULL AUTO_INCREMENT,
+  `id_krs` int NOT NULL,
+  `kehadiran` float DEFAULT '0',
+  `tugas` float DEFAULT '0',
+  `uts` float DEFAULT '0',
+  `uas` float DEFAULT '0',
+  `nilai_akhir` float DEFAULT '0',
+  `nilai_huruf` varchar(2) DEFAULT 'E',
+  PRIMARY KEY (`id_nilai`),
+  UNIQUE KEY `id_krs` (`id_krs`),
+  CONSTRAINT `nilai_ibfk_1` FOREIGN KEY (`id_krs`) REFERENCES `krs` (`id_krs`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=72 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `nilai`
+--
+
+LOCK TABLES `nilai` WRITE;
+/*!40000 ALTER TABLE `nilai` DISABLE KEYS */;
+INSERT INTO `nilai` VALUES (41,36,90,80,78,82,82.6,'A-'),(42,37,90,80,78,82,82.6,'A-'),(43,38,90,80,78,82,82.6,'A-'),(44,39,90,80,78,82,82.6,'A-'),(45,40,90,80,78,82,82.6,'A-'),(46,41,90,80,78,82,82.6,'A-'),(47,42,90,80,78,82,82.6,'A-'),(48,43,90,80,78,82,82.6,'A-'),(49,44,90,80,78,82,82.6,'A-'),(50,45,90,80,78,82,82.6,'A-'),(51,46,90,80,78,82,82.6,'A-'),(52,47,90,80,78,82,82.6,'A-'),(53,48,90,80,78,82,82.6,'A-'),(54,49,90,80,78,82,82.6,'A-'),(55,50,90,80,78,82,82.6,'A-'),(56,51,90,80,78,82,82.6,'A-'),(57,52,90,80,78,82,82.6,'A-'),(58,53,90,80,78,82,82.6,'A-'),(59,54,90,80,78,82,82.6,'A-'),(60,55,90,80,78,82,82.6,'A-');
+/*!40000 ALTER TABLE `nilai` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `users`
+--
+
+DROP TABLE IF EXISTS `users`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `users` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `nama` varchar(100) NOT NULL,
+  `role` enum('admin','dosen','mahasiswa') NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`)
+) ENGINE=InnoDB AUTO_INCREMENT=80 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `users`
+--
+
+LOCK TABLES `users` WRITE;
+/*!40000 ALTER TABLE `users` DISABLE KEYS */;
+INSERT INTO `users` VALUES (1,'admin','admin123','Administrator BAAK','admin'),(2,'dosen1','dosen123','Erryck Norrys, S.Kom.','dosen'),(3,'mhs1','mhs123','Budi Santoso','mahasiswa'),(4,'mhs2','mhs123','ayu lestari','mahasiswa'),(6,'dosen2','Teknik Informatika','Amran jainudin, s.kom.','dosen'),(40,'dosen3','dosen123','Dr. Rina Kusuma, M.Kom.','dosen'),(41,'dosen4','dosen123','Bambang Wijaya, S.T., M.T.','dosen'),(42,'dosen5','dosen123','Siti Nurhaliza, M.Ds.','dosen'),(43,'dosen6','dosen123','Hendra Pratama, S.E., M.M.','dosen'),(44,'dosen7','dosen123','Dewi Anggraini, S.Ak., M.Ak.','dosen'),(45,'dosen8','dosen123','Agus Setiawan, S.T., M.Eng.','dosen'),(46,'dosen9','dosen123','Fajar Nugroho, S.T., M.T.','dosen'),(47,'dosen10','dosen123','Yusuf Hidayat, S.T., M.Sc.','dosen'),(48,'dosen11','dosen123','Nadia Putri, M.I.Kom.','dosen'),(49,'dosen12','dosen123','Dr. Wahyu Santoso, M.Psi.','dosen'),(50,'dosen13','dosen123','Rizky Maulana, S.H., M.H.','dosen'),(51,'dosen14','dosen123','Clara Maharani, S.S., M.Hum.','dosen'),(52,'dosen15','dosen123','Dian Permana, S.Ars., M.Ars.','dosen'),(53,'dosen16','dosen123','Taufik Rahman, S.Kom., M.T.','dosen'),(54,'dosen17','dosen123','Maya Kartika, S.Bns., M.B.A.','dosen'),(55,'dosen18','dosen123','Kevin Pratama, S.Si., M.Data.','dosen'),(56,'dosen19','dosen123','Bagus Saputra, S.Kom., M.Cs.','dosen'),(57,'dosen20','dosen123','Lestari Wulandari, S.T., M.Ling.','dosen'),(58,'dosen21','dosen123','Oki Firmansyah, S.A.B., M.A.B.','dosen'),(59,'dosen22','dosen123','Sri Wahyuni, S.Pd., M.Pd.','dosen'),(60,'mhs3','mhs123','Nadia Rahmawati','mahasiswa'),(61,'mhs4','mhs123','Dimas Pratama','mahasiswa'),(62,'mhs5','mhs123','Salma Azzahra','mahasiswa'),(63,'mhs6','mhs123','Rafi Ramadhan','mahasiswa'),(64,'mhs7','mhs123','Aulia Putri','mahasiswa'),(65,'mhs8','mhs123','Bagas Kurniawan','mahasiswa'),(66,'mhs9','mhs123','Tiara Maharani','mahasiswa'),(67,'mhs10','mhs123','Farhan Hakim','mahasiswa'),(68,'mhs11','mhs123','Dinda Lestari','mahasiswa'),(69,'mhs12','mhs123','Yoga Saputra','mahasiswa'),(70,'mhs13','mhs123','Nabila Kusuma','mahasiswa'),(71,'mhs14','mhs123','Aldi Firmansyah','mahasiswa'),(72,'mhs15','mhs123','Putri Wulandari','mahasiswa'),(73,'mhs16','mhs123','Ilham Maulana','mahasiswa'),(74,'mhs17','mhs123','Citra Anggraini','mahasiswa'),(75,'mhs18','mhs123','Reza Pahlevi','mahasiswa'),(76,'mhs19','mhs123','Shifa Nuraini','mahasiswa'),(77,'mhs20','mhs123','Gilang Hidayat','mahasiswa'),(78,'mhs21','mhs123','Zahra Oktaviani','mahasiswa'),(79,'mhs22','mhs123','Fikri Santoso','mahasiswa');
+/*!40000 ALTER TABLE `users` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Dumping routines for database 'siakad'
+--
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-12-31  8:34:17
